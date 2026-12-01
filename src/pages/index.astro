@@ -376,10 +376,17 @@ const promesses = [
             const r = await fetch('/api/paiement', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pack: a.dataset.pack }) });
             const d = await r.json();
             if (!r.ok || !d.clientSecret) throw new Error(d.erreur || 'paiement');
-            zone.innerHTML = '<div id="paiement-stripe"></div>';
+            // le formulaire Stripe met plusieurs secondes à s'afficher : le message de chargement
+            // reste visible jusqu'à ce que son cadre ait une hauteur
+            zone.insertAdjacentHTML('beforeend', '<div id="paiement-stripe"></div>');
             session = await window.Stripe(pk).initEmbeddedCheckout({ fetchClientSecret: async () => d.clientSecret });
             if (!dlg.open) { session.destroy(); session = null; return; }
             session.mount('#paiement-stripe');
+            const attente = zone.querySelector('.paiement-attente');
+            const ro = new ResizeObserver(() => {
+              if (zone.querySelector('#paiement-stripe iframe')?.offsetHeight > 50) { attente?.remove(); ro.disconnect(); }
+            });
+            ro.observe(document.getElementById('paiement-stripe'));
           } else {
             await charger('https://cdn.whop.com/elements/amber/elements.js', 'data-whop-elements');
             zone.innerHTML = '<div id="paiement-whop"></div>';
