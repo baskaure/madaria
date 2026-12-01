@@ -33,8 +33,12 @@ for (const [file, html] of pages) {
 }
 const home = pages.get(path.join(root,'index.html'));
 // Accueil = offre emails automatiques (depuis le 1er déc. 2026 ; ancien test dans archive/ancien-site/scripts/)
-for (const plan of ['plan_2D1MJiZ7IARaX','plan_3sm32o1wpImg0','plan_uPWUbxNuhsDKm'])
+// paiement : Stripe si la clé publiable est renseignée (data-stripe), sinon tarifs Whop
+for (const pack of ['essentiel','croissance','complet']) assert.ok(home.includes(`data-pack="${pack}"`),`Bouton Commander du pack ${pack}`);
+if (/data-stripe="pk_(test|live)_/.test(home)) assert.ok(!home.includes('data-plan='),'Stripe actif : plus de bouton Whop');
+else for (const plan of ['plan_2D1MJiZ7IARaX','plan_3sm32o1wpImg0','plan_uPWUbxNuhsDKm'])
   assert.ok(home.includes(`data-plan="${plan}"`),`Bouton Commander relié au tarif Whop ${plan}`);
+assert.ok(!/sk_(test|live)_[A-Za-z0-9]/.test(home),'Aucune clé secrète Stripe dans la page');
 assert.ok(home.includes('id="paiement"'),'Fenêtre de paiement présente');
 assert.ok(home.includes('art. 293 B du CGI'),'Mention franchise de TVA');
 assert.ok(!/\bHT\b/.test(home.replace(/<[^>]+>/g,' ')),'Aucun prix « HT » (franchise de TVA)');

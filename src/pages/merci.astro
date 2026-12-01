@@ -1,16 +1,44 @@
 ---
+/**
+ * Page de retour après paiement Stripe (/merci/?session_id=cs_…).
+ * Le statut est demandé à /api/paiement (netlify/functions/paiement.mts) : on n'affiche
+ * « paiement reçu » que si Stripe le confirme. Sans session_id : merci générique.
+ */
 import Clair from '../layouts/Clair.astro';
 import { contact } from '../data/site';
 ---
 
-<Clair noindex title="Merci | Madaria" description="Ta demande est bien reçue. On revient vers toi sous 24 h.">
+<Clair noindex title="Merci | Madaria" description="Ta commande est bien reçue. Prochaine étape : nous envoyer tes accès Klaviyo et Shopify.">
   <section class="pc">
-    <span class="mono etiq">Demande envoyée</span>
+    <span class="mono etiq" id="merci-etiq">Merci</span>
     <h1>Merci, <span class="degrade">c'est bien reçu.</span></h1>
-    <p>On revient vers toi sous 24&nbsp;h.</p>
-    <p>Besoin d'ajouter quelque chose ? Écris à <a href={`mailto:${contact.email}`}>{contact.email}</a> ou appelle le <a href={`tel:${contact.telLien}`}>{contact.tel}</a>.</p>
+    <div id="merci-paye" hidden>
+      <p>Ton paiement est confirmé<span id="merci-email"></span>. Ta facture arrive par email.</p>
+      <p><strong>Prochaine étape :</strong> nous donner accès à ton Klaviyo et à ton Shopify. On t'envoie la marche à suivre sous 24&nbsp;h. Le délai de mise en ligne démarre à la réception de tes accès.</p>
+    </div>
+    <p id="merci-attente" hidden>Le paiement n'est pas confirmé pour l'instant. Si ta carte a été débitée, écris-nous : on vérifie tout de suite.</p>
+    <p id="merci-defaut">On revient vers toi sous 24&nbsp;h.</p>
+    <p>Une question ? Écris à <a href={`mailto:${contact.email}`}>{contact.email}</a> ou appelle le <a href={`tel:${contact.telLien}`}>{contact.tel}</a>.</p>
     <div class="pc-actions">
       <a class="btn btn-noir" href="/">Retour à l'accueil<span class="rond" aria-hidden="true">→</span></a>
     </div>
   </section>
 </Clair>
+
+<script is:inline>
+  (async () => {
+    const id = new URLSearchParams(location.search).get('session_id');
+    if (!id) return;
+    const $ = (x) => document.getElementById(x);
+    try {
+      const r = await fetch('/api/paiement?session_id=' + encodeURIComponent(id));
+      const d = await r.json();
+      $('merci-defaut').hidden = true;
+      if (d.paye) {
+        $('merci-etiq').textContent = 'Paiement confirmé';
+        if (d.email) $('merci-email').textContent = ' (' + d.email + ')';
+        $('merci-paye').hidden = false;
+      } else $('merci-attente').hidden = false;
+    } catch {}
+  })();
+</script>

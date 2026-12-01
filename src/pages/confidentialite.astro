@@ -1,6 +1,10 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import { umami, presentation } from '../data/site';
+import { stripe as configStripe } from '../data/site';
+// prestataire de paiement affiché : Stripe dès que sa clé est renseignée (src/data/site.ts), sinon Whop
+const psp = configStripe.cle ? 'Stripe' : 'Whop';
+const pspLegal = configStripe.cle ? 'Stripe Payments Europe, Ltd.' : 'Whop, Inc.';
 ---
 
 <Legal
@@ -26,7 +30,7 @@ import { umami, presentation } from '../data/site';
         saisissez votre nom, votre adresse e-mail et le créneau choisi.</li>
     )}
     <li><strong>Commande d'un pack</strong> : le paiement se fait dans une fenêtre de paiement
-      de Whop, intégrée à la page. Whop traite vos données de paiement. Madaria n'a pas accès
+      de {psp}, intégrée à la page. {psp} traite vos données de paiement. Madaria n'a pas accès
       à votre numéro de carte.</li>
     <li><strong>Pendant la prestation</strong> : les accès à votre compte Klaviyo et à votre
       boutique Shopify que vous nous confiez.</li>
@@ -79,7 +83,7 @@ import { umami, presentation } from '../data/site';
       <li><strong>Cal.com, Inc.</strong> : prise de rendez-vous. Nous utilisons vos données
         uniquement pour tenir le rendez-vous.</li>
     )}
-    <li><strong>Whop</strong> : paiement des packs.</li>
+    <li><strong>{psp}</strong> : paiement des packs et factures.</li>
     {umami.id && <li><strong>Umami</strong> : mesure d'audience.</li>}
   </ul>
   <p>Certains de ces prestataires sont situés hors de l'Union européenne.</p>
@@ -97,7 +101,7 @@ import { umami, presentation } from '../data/site';
     </p>
   ) : null}
   <p>
-    Au moment du paiement, la fenêtre de Whop se charge depuis le service de Whop. Whop peut y
+    Au moment du paiement, la fenêtre de {psp} se charge depuis le service de {psp}. {psp} peut y
     utiliser ses propres traceurs : consultez sa politique de confidentialité.
   </p>
 

@@ -105,3 +105,14 @@ export const paiements: Record<'essentiel' | 'croissance' | 'complet', string> =
   croissance: 'plan_3sm32o1wpImg0',
   complet: 'plan_uPWUbxNuhsDKm',
 };
+
+/**
+ * Paiement Stripe (depuis le 1er déc. 2026, remplace Whop une fois la clé renseignée).
+ * `cle` = clé PUBLIABLE Stripe (pk_test_… pour tester, pk_live_… en vrai) : elle est publique.
+ * La clé SECRÈTE va uniquement dans Netlify → variables d'environnement → STRIPE_SECRET_KEY.
+ * Clé vide = l'ancien paiement Whop (paiements ci-dessus) reste actif.
+ * Le serveur de paiement : netlify/functions/paiement.mts ; confirmation sur /merci/.
+ */
+export const stripe = {
+  cle: 'pk_test_51LZHiEBAcftivNNI2F5luyAO0qF66srqAjXpKNwFfayyCMMb3Cgx1SysveBfj7KPpCQpov7G7i516Vn2sWh16H8O00TVu13anK',
+};

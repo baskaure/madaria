@@ -1,6 +1,10 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import { contact } from '../data/site';
+import { stripe as configStripe } from '../data/site';
+// prestataire de paiement affiché : Stripe dès que sa clé est renseignée (src/data/site.ts), sinon Whop
+const psp = configStripe.cle ? 'Stripe' : 'Whop';
+const pspLegal = configStripe.cle ? 'Stripe Payments Europe, Ltd.' : 'Whop, Inc.';
 ---
 
 <Legal
@@ -77,7 +81,7 @@ import { contact } from '../data/site';
   <p>
     Le paiement s'effectue en ligne par carte bancaire (et, selon disponibilité, Apple Pay ou
     Google Pay), dans une fenêtre affichée sur madaria.fr. Il est traité par la plateforme
-    <strong>Whop</strong> (Whop, Inc.), prestataire de paiement. Nous ne conservons pas vos données
+    <strong>{psp}</strong> ({pspLegal}), prestataire de paiement. Nous ne conservons pas vos données
     de carte.
   </p>
   <p>

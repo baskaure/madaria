@@ -20,7 +20,7 @@ import { Image } from 'astro:assets';
 import Clair from '../layouts/Clair.astro';
 import LiquidGlass from '../components/LiquidGlass.astro';
 import portrait from '../assets/aurelien-branco.png';
-import { contact, presentation, paiements } from '../data/site';
+import { contact, presentation, paiements, stripe } from '../data/site';
 import { jsonldAccueil } from '../data/seo';
 import { packs, faq } from '../data/automatisations';
 
@@ -250,9 +250,9 @@ const promesses = [
             <div class="pack-tete"><h3>{p.nom}</h3>{p.badge && <span class="mono pastille-v blanche">{p.badge}</span>}</div>
             <p class="pack-prix"><sup>€</sup>{p.prix.toLocaleString('fr-FR')}</p>
             <p class="pack-acc">{p.accroche}</p>
-            {paiements[p.id as keyof typeof paiements] ? (
+            {(stripe.cle || paiements[p.id as keyof typeof paiements]) ? (
               <>
-                <a class:list={['btn', 'large', p.id === 'essentiel' ? 'btn-contour' : 'btn-blanc']} href={`https://whop.com/checkout/${paiements[p.id as keyof typeof paiements]}/`} data-plan={paiements[p.id as keyof typeof paiements]} data-umami-event={`commander-${p.id}`}>Commander<span class="rond" aria-hidden="true">→</span></a>
+                <a class:list={['btn', 'large', p.id === 'essentiel' ? 'btn-contour' : 'btn-blanc']} href={stripe.cle ? reserver : `https://whop.com/checkout/${paiements[p.id as keyof typeof paiements]}/`} data-pack={p.id} data-plan={stripe.cle ? undefined : paiements[p.id as keyof typeof paiements]} data-umami-event={`commander-${p.id}`}>Commander<span class="rond" aria-hidden="true">→</span></a>
                 <a class="lien-appel" href={reserver} target="_blank" rel="noopener">ou en parler 15 min d'abord</a>
               </>
             ) : (
@@ -332,7 +332,7 @@ const promesses = [
     </p>
   </Fragment>
   <Fragment slot="fin">
-  <dialog class="paiement" id="paiement" aria-label="Paiement">
+  <dialog class="paiement" id="paiement" aria-label="Paiement" data-stripe={stripe.cle || undefined}>
     <button class="paiement-fermer" type="button" aria-label="Fermer">×</button>
     <div id="paiement-zone"><p class="paiement-attente">Chargement du paiement sécurisé…</p></div>
     <div class="paiement-ok" hidden>
@@ -342,41 +342,59 @@ const promesses = [
   </dialog>
 
   <script is:inline>
-    // Paiement Whop dans une fenêtre sur la page (doc : docs.whop.com/payments/checkout-embed).
-    // Sans JS ou si le script Whop ne charge pas, le lien mène à la page de paiement Whop.
+    // Paiement dans une fenêtre sur la page.
+    // Stripe (si data-stripe = clé publiable) : Checkout intégré, session créée par /api/paiement
+    //   (netlify/functions/paiement.mts), confirmation sur /merci/.
+    // Sinon Whop Elements (doc : docs.whop.com/payments/checkout-embed).
+    // Sans JS ou si le script ne charge pas, le lien du bouton prend le relais.
     (() => {
       const dlg = document.getElementById('paiement');
       const zone = document.getElementById('paiement-zone');
       const ok = dlg.querySelector('.paiement-ok');
-      let charge, session;
-      const chargerWhop = () => charge ??= new Promise((res, rej) => {
+      const pk = dlg.dataset.stripe;
+      const scripts = {};
+      const charger = (src, attr) => scripts[src] ??= new Promise((res, rej) => {
         const s = document.createElement('script');
-        s.src = 'https://cdn.whop.com/elements/amber/elements.js';
-        s.setAttribute('data-whop-elements', '');
+        s.src = src; if (attr) s.setAttribute(attr, '');
         s.onload = res; s.onerror = rej;
         document.head.appendChild(s);
       });
+      let session;
       const fermer = () => { dlg.close(); };
       dlg.addEventListener('close', () => { try { session?.destroy(); } catch {} session = null; });
       dlg.querySelector('.paiement-fermer').addEventListener('click', fermer);
       dlg.addEventListener('click', (e) => { if (e.target === dlg) fermer(); });
-      document.querySelectorAll('a[data-plan]').forEach((a) => a.addEventListener('click', async (e) => {
-        if (!dlg.showModal) return;
+      document.querySelectorAll('a[data-pack]').forEach((a) => a.addEventListener('click', async (e) => {
+        if (!dlg.showModal || (!pk && !a.dataset.plan)) return;
         e.preventDefault();
         zone.hidden = false; ok.hidden = true;
         zone.innerHTML = '<p class="paiement-attente">Chargement du paiement sécurisé…</p>';
         dlg.showModal();
         try {
-          await chargerWhop();
-          zone.innerHTML = '<div id="paiement-whop"></div>';
-          session = window.WhopElements().checkout.create({
-            plan: a.dataset.plan,
-            locale: 'fr',
-            returnUrl: location.origin + location.pathname + '?paiement=retour#prix',
-            onComplete: (c) => { if (c.result === 'payment') { zone.hidden = true; ok.hidden = false; } },
-          });
-          session.create('checkout').mount('#paiement-whop');
-        } catch { location.href = a.href; }
+          if (pk) {
+            await charger('https://js.stripe.com/v3/');
+            const r = await fetch('/api/paiement', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pack: a.dataset.pack }) });
+            const d = await r.json();
+            if (!r.ok || !d.clientSecret) throw new Error(d.erreur || 'paiement');
+            zone.innerHTML = '<div id="paiement-stripe"></div>';
+            session = await window.Stripe(pk).initEmbeddedCheckout({ fetchClientSecret: async () => d.clientSecret });
+            if (!dlg.open) { session.destroy(); session = null; return; }
+            session.mount('#paiement-stripe');
+          } else {
+            await charger('https://cdn.whop.com/elements/amber/elements.js', 'data-whop-elements');
+            zone.innerHTML = '<div id="paiement-whop"></div>';
+            session = window.WhopElements().checkout.create({
+              plan: a.dataset.plan,
+              locale: 'fr',
+              returnUrl: location.origin + location.pathname + '?paiement=retour#prix',
+              onComplete: (c) => { if (c.result === 'payment') { zone.hidden = true; ok.hidden = false; } },
+            });
+            session.create('checkout').mount('#paiement-whop');
+          }
+        } catch {
+          if (pk) zone.innerHTML = '<p class="paiement-attente">Le paiement ne répond pas pour le moment.<br />Réserve un appel de 15 min ou écris-nous, on règle ça vite.</p>';
+          else location.href = a.href;
+        }
       }));
       if (new URLSearchParams(location.search).get('status') === 'succeeded') { zone.hidden = true; ok.hidden = false; dlg.showModal(); }
     })();

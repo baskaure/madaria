@@ -15,9 +15,9 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
-    # payment autorisé pour la fenêtre de paiement Whop (Apple Pay / Google Pay).
+    # payment autorisé pour la fenêtre de paiement Stripe ou Whop (Apple Pay / Google Pay).
     # payment=() bloquerait les portefeuilles, même dans l'iframe Whop.
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(self \"https://cdn.whop.com\" \"https://whop.com\" \"https://*.whop.com\")"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(self \"https://js.stripe.com\" \"https://checkout.stripe.com\" \"https://cdn.whop.com\" \"https://whop.com\" \"https://*.whop.com\")"
     # HTTPS imposé un an. Sans `preload` : l'inscription sur la liste des
     # navigateurs est irréversible, elle se décide à part.
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
