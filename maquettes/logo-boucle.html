@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madaria — logo Boucle</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0D0820;--indigo:#2A1166;--violet:#7B3CFF;--lilas:#A98BFF;--rose:#FF6FD8;--brume:#F3EEFF;--page:#F6F5F2;--line:#E7E4EE}
+*{box-sizing:border-box;margin:0}
+body{background:var(--page);color:#14101F;font-family:Manrope,system-ui,sans-serif;padding:48px 20px 90px}
+.wrap{max-width:1140px;margin:auto}
+h1{font-size:40px;font-weight:800;letter-spacing:-.03em}
+h2{font-size:13px;font-family:"JetBrains Mono",monospace;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#7a7488;margin:64px 0 16px}
+.lead{color:#4d475c;margin-top:10px;max-width:640px;line-height:1.55}
+.g{display:grid;gap:12px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.t{border-radius:16px;min-height:240px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.lbl{position:absolute;left:16px;bottom:14px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;opacity:.65}
+.lbl.r{left:auto;right:16px}
+.dark{background:var(--nuit);color:#fff}.light{background:#fff;border:1px solid var(--line)}.glow{background:radial-gradient(120% 120% at 80% 100%,var(--violet) 0%,var(--indigo) 35%,var(--nuit) 70%);color:#fff}
+.mk{width:120px;height:120px}
+.lock{display:flex;align-items:center;gap:.3em;font-weight:800;letter-spacing:-.035em;line-height:1}
+.lock svg{width:1.08em;height:1.08em;flex:none;margin-top:.12em}
+.stack{display:flex;flex-direction:column;align-items:center;gap:14px;font-weight:800;letter-spacing:-.035em}
+.note{font-size:14px;color:#4d475c;line-height:1.5;padding:12px 4px 0}
+.note b{color:#14101F}
+/* grille de construction */
+.grid-bg{background-color:#fff;background-image:linear-gradient(#efeaf8 1px,transparent 1px),linear-gradient(90deg,#efeaf8 1px,transparent 1px);background-size:24px 24px}
+/* palette */
+.sw{border-radius:14px;height:150px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;font-weight:700}
+.sw span{font:500 11px "JetBrains Mono",monospace;opacity:.75;font-weight:500}
+/* tailles */
+.sizes{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;padding:30px}
+.sizes div{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 10px "JetBrains Mono",monospace;color:#7a7488}
+/* animation */
+.anim path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s cubic-bezier(.6,0,.2,1) infinite}
+.anim circle{transform-origin:84px 81px;transform:scale(0);animation:pop 3.2s infinite}
+@keyframes draw{0%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}
+@keyframes pop{0%,44%{transform:scale(0) translate(0,0);opacity:1}54%{transform:scale(1.35)}62%,80%{transform:scale(1);opacity:1}100%{transform:scale(1) translate(30px,-30px);opacity:0}}
+/* mockups */
+.site{width:88%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px -18px rgba(0,0,0,.6);color:#14101F}
+.site nav{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #eee;font-size:11px}
+.site nav .btn{background:var(--nuit);color:#fff;border-radius:99px;padding:6px 12px;font-weight:700}
+.site .h{padding:26px 16px 30px;background:linear-gradient(180deg,#fff,var(--brume))}
+.site .h b{display:block;font-size:22px;letter-spacing:-.03em;line-height:1.1;max-width:300px}
+.site .h small{display:block;color:#6a6478;margin-top:8px;font-size:11px}
+.ig{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--rose)}
+.mail{width:86%;background:#fff;border-radius:12px;padding:18px;color:#14101F;font-size:12px;line-height:1.5;box-shadow:0 20px 50px -18px rgba(0,0,0,.5)}
+.mail .sig{display:flex;gap:12px;align-items:center;border-top:1px solid #eee;margin-top:12px;padding-top:12px}
+.bcard{width:250px;height:148px;border-radius:9px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 40px -14px rgba(0,0,0,.6)}
+.bcard small{font:500 10px "JetBrains Mono",monospace;opacity:.7}
+.dont .mk{opacity:.95}.dont .x{position:absolute;top:12px;right:14px;color:#E5484D;font-weight:800;font-size:18px}
+@media(max-width:820px){.g3,.g4,.g2{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>madaria — piste « Boucle »</h1>
+<p class="lead">Un « m » tracé d'un seul geste, qui se termine par un point détaché. Le trait, c'est la machine qui tourne. Le point, c'est le message qui part tout seul. Ci-dessous : 3 variantes du symbole, puis toute la charte sur la variante A.</p>
+
+<h2>01 · Trois variantes du symbole</h2>
+<div class="g g3" id="variantes"></div>
+
+<h2>02 · Construction</h2>
+<div class="g g2">
+  <div class="t grid-bg" style="min-height:340px"><svg viewBox="-10 -10 120 120" style="width:290px;height:290px" id="constr"></svg><span class="lbl">grille 100 × 100 · trait 13 · rayon 17</span></div>
+  <div class="t light" style="min-height:340px;align-items:flex-start;padding:34px">
+    <p class="note" style="font-size:15px"><b>Deux arches identiques</b> (rayon 17) posées côte à côte : le rythme du « m » est régulier, donc calme.<br><br><b>La 2ᵉ jambe s'arrête plus haut</b> que la 1ʳᵉ : le trait « lâche » le point.<br><br><b>Le point a le diamètre exact du trait</b> (15 ≈ 13 + l'arrondi visuel) : il appartient au dessin, ce n'est pas une décoration.<br><br><b>Bouts arrondis partout</b> : doux, humain, loin du côté « robot ».</p>
+  </div>
+</div>
+
+<h2>03 · Logo complet</h2>
+<div class="g g3">
+  <div class="t glow" style="grid-column:span 2" id="l-hero"><span class="lbl">horizontal · usage principal</span></div>
+  <div class="t light" id="l-stack"><span class="lbl">empilé · carré, avatar</span></div>
+  <div class="t light" id="l-light"><span class="lbl">sur fond clair</span></div>
+  <div class="t dark" id="l-mono"><span class="lbl">une couleur · blanc</span></div>
+  <div class="t" style="background:var(--brume)" id="l-noir"><span class="lbl">une couleur · nuit</span></div>
+</div>
+
+<h2>04 · Couleurs</h2>
+<div class="g g4" style="grid-template-columns:repeat(6,1fr)" id="palette"></div>
+
+<h2>05 · Police</h2>
+<div class="g g2">
+  <div class="t light" style="align-items:flex-start;padding:30px;min-height:220px">
+    <div style="font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1">Aa</div>
+    <div style="margin-top:14px;font-weight:700">Manrope ExtraBold — titres et logo</div>
+    <div style="color:#6a6478;font-size:14px;margin-top:4px">Gratuite (Google Fonts), ronde comme le symbole, très lisible en petit.</div>
+  </div>
+  <div class="t light" style="align-items:flex-start;padding:30px;min-height:220px">
+    <div style="font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15">Le panier abandonné revient. Tout seul.</div>
+    <div style="font-size:15px;color:#4d475c;margin-top:12px;line-height:1.55;font-weight:500">Texte courant en Manrope Medium. On écrit « madaria » toujours en minuscules, même en début de phrase dans le logo.</div>
+  </div>
+</div>
+
+<h2>06 · Petites tailles</h2>
+<div class="t light" style="min-height:0"><div class="sizes" id="sizes"></div></div>
+
+<h2>07 · Animation (site, vidéos, signature)</h2>
+<div class="g g2">
+  <div class="t glow" style="min-height:300px"><svg viewBox="0 0 100 100" class="mk anim" style="width:170px;height:170px" id="anim"></svg><span class="lbl">le m se trace, le point part</span></div>
+  <div class="t dark" style="min-height:300px" id="anim-lock"><span class="lbl">version avec le nom</span></div>
+</div>
+
+<h2>08 · En situation</h2>
+<div class="g g2">
+  <div class="t glow" style="min-height:300px">
+    <div class="site"><nav><span id="nav-logo"></span><span style="display:flex;gap:14px;align-items:center;color:#6a6478">Offres · Résultats <span class="btn">Réserver un appel</span></span></nav>
+    <div class="h"><b>Vos emails vendent pendant que vous dormez.</b><small>Bienvenue, panier abandonné, après-achat, relance. Installés en 14 jours.</small></div></div>
+  </div>
+  <div class="t" style="background:linear-gradient(135deg,#FAD7F0,#E3D7FF)">
+    <div class="ig" style="background:var(--nuit)" id="ig"></div>
+    <div style="margin-top:16px;font-weight:800;font-size:15px">madaria.fr</div><div style="font-size:12px;color:#6a6478">photo de profil Instagram / LinkedIn</div>
+  </div>
+  <div class="t" style="background:#E9E7EF">
+    <div class="mail">Bonjour Camille,<br>Voici les résultats de vos emails ce mois-ci : 412 paniers relancés, 61 commandes récupérées.<br>À jeudi,
+      <div class="sig"><span id="sig"></span><span style="color:#6a6478;font-size:11px">Emails automatiques pour e-commerce<br>madaria.fr</span></div></div>
+  </div>
+  <div class="t" style="background:#1B1726">
+    <div style="display:flex;gap:-20px;position:relative;width:100%;justify-content:center">
+      <div class="bcard" style="background:var(--nuit);color:#fff;transform:rotate(-8deg) translateX(30px)" id="card1"></div>
+      <div class="bcard" style="background:var(--brume);color:var(--nuit);transform:rotate(5deg) translate(-30px,20px)" id="card2"></div>
+    </div>
+  </div>
+</div>
+
+<h2>09 · À ne pas faire</h2>
+<div class="g g4" id="dont"></div>
+
+<p class="note" style="margin-top:40px">Couleurs et police proposées, pas encore testées en impression. Les chiffres des mises en situation sont des exemples.</p>
+</div>
+
+<script>
+const C={nuit:'#0D0820',indigo:'#2A1166',violet:'#7B3CFF',lilas:'#A98BFF',rose:'#FF6FD8',brume:'#F3EEFF'};
+const M='M16 84 V46 a17 17 0 0 1 34 0 V84 M50 46 a17 17 0 0 1 34 0 V60';
+const V={
+ A:(a,b)=>`<path d="${M}" fill="none" stroke="${a}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="81" r="7.5" fill="${b}"/>`,
+ B:(a,b)=>`<path d="${M}" fill="none" stroke="${a}" stroke-width="13" stroke-linecap="round"/><circle cx="72" cy="88" r="2.6" fill="${b}" opacity=".35"/><circle cx="80" cy="86" r="4" fill="${b}" opacity=".6"/><circle cx="91" cy="80" r="7.5" fill="${b}"/>`,
+ C:(a,b)=>`<path d="M16 84 V46 a17 17 0 0 1 34 0 V84 M50 46 a17 17 0 0 1 34 0 V84" fill="none" stroke="${a}" stroke-width="13" stroke-linecap="round"/><circle cx="88" cy="19" r="8.5" fill="${b}" stroke="${C.nuit}" stroke-width="4"/>`
+};
+const svg=(v,a,b,cls='mk')=>`<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true">${V[v](a,b)}</svg>`;
+const lock=(size,col,a,b,v='A')=>`<div class="lock" style="font-size:${size}px;color:${col}">${svg(v,a,b,'')}<span>madaria</span></div>`;
+const $=id=>document.getElementById(id);
+const add=(id,html)=>$(id).insertAdjacentHTML('afterbegin',html);
+
+$('variantes').innerHTML=[
+ ['A','Le point posé','Le message part. La plus simple, la plus lisible. <b>Ma recommandée.</b>'],
+ ['B','Le point lancé','Une petite traînée : on voit le mouvement. Plus dynamique, un peu moins net en petit.'],
+ ['C','Le point notification','Le point devient une pastille d’alerte, comme sur une app. Très « tech ».']
+].map(([v,t,d])=>`<div><div class="t glow">${svg(v,C.lilas,C.rose)}<span class="lbl">${v} · ${t}</span></div><p class="note">${d}</p></div>`).join('');
+
+$('constr').innerHTML=`<g stroke="#C9B8FF" stroke-width=".5" fill="none" stroke-dasharray="2 2">
+<circle cx="33" cy="46" r="17"/><circle cx="67" cy="46" r="17"/><circle cx="84" cy="81" r="7.5"/>
+<line x1="0" y1="46" x2="100" y2="46"/><line x1="0" y1="84" x2="100" y2="84"/><line x1="0" y1="60" x2="100" y2="60"/><line x1="0" y1="29" x2="100" y2="29"/>
+<line x1="16" y1="0" x2="16" y2="100"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="84" y1="0" x2="84" y2="100"/></g>
+${V.A(C.violet+'cc',C.rose)}
+<g font-family="JetBrains Mono" font-size="3.6" fill="#7a7488"><text x="51" y="58">↕ écart</text><text x="35" y="27">r 17</text></g>`;
+
+add('l-hero',lock(76,'#fff',C.lilas,C.rose));
+add('l-stack',`<div class="stack" style="font-size:34px;color:${C.nuit}">${svg('A',C.violet,C.rose)}<span>madaria</span></div>`);
+add('l-light',lock(46,C.nuit,C.violet,C.rose));
+add('l-mono',lock(46,'#fff','#fff','#fff'));
+add('l-noir',lock(46,C.nuit,C.nuit,C.nuit));
+
+$('palette').innerHTML=[['Nuit',C.nuit,'#fff','fond principal'],['Indigo',C.indigo,'#fff','dégradés'],['Violet',C.violet,'#fff','symbole, boutons'],['Lilas',C.lilas,C.nuit,'symbole sur sombre'],['Rose',C.rose,C.nuit,'le point, rien d’autre'],['Brume',C.brume,C.nuit,'fonds clairs']]
+ .map(([n,h,f,u])=>`<div class="sw" style="background:${h};color:${f};${h===C.brume?'border:1px solid #E7E4EE':''}">${n}<span>${h}<br>${u}</span></div>`).join('');
+
+$('sizes').innerHTML=[96,64,40,24,16].map(s=>`<div><svg viewBox="0 0 100 100" style="width:${s}px;height:${s}px">${V.A(C.violet,C.rose)}</svg>${s}px</div>`).join('')
+ +[32,16].map(s=>`<div><span style="width:${s}px;height:${s}px;border-radius:${s/4.5}px;background:${C.nuit};display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 100 100" style="width:${s*.7}px;height:${s*.7}px">${V.A('#fff',C.rose)}</svg></span>favicon ${s}</div>`).join('')
+ +`<div>${lock(18,C.nuit,C.violet,C.rose)}en-tête mail</div>`;
+
+$('anim').innerHTML=`<path d="${M}" pathLength="1" fill="none" stroke="${C.lilas}" stroke-width="13" stroke-linecap="round"/><circle cx="84" cy="81" r="7.5" fill="${C.rose}"/>`;
+add('anim-lock',`<div class="lock" style="font-size:56px;color:#fff"><svg viewBox="0 0 100 100" class="anim">${$('anim').innerHTML}</svg><span>madaria</span></div>`);
+
+$('nav-logo').innerHTML=lock(17,C.nuit,C.violet,C.rose);
+$('ig').innerHTML=svg('A',C.lilas,C.rose).replace('class="mk"','style="width:84px;height:84px"');
+$('sig').innerHTML=lock(16,C.nuit,C.violet,C.rose);
+$('card1').innerHTML=lock(26,'#fff',C.lilas,C.rose)+`<div><small>Emails automatiques e-commerce</small><br><small>madaria.fr</small></div>`;
+$('card2').innerHTML=`<div style="display:flex;justify-content:space-between"><b style="font-size:15px">Fondateur</b>${svg('A',C.violet,C.rose,'').replace('<svg','<svg style="width:26px;height:26px"')}</div><div><small>bonjour@madaria.fr</small><br><small>madaria.fr</small></div>`;
+
+$('dont').innerHTML=[
+ [`<svg viewBox="0 0 100 100" class="mk">${V.A(C.violet,C.violet)}</svg>`,'Le point de la même couleur : on perd l’idée du message qui part.'],
+ [`<svg viewBox="0 0 100 100" class="mk" style="transform:scaleX(1.4)">${V.A(C.violet,C.rose)}</svg>`,'Déformer, étirer, pencher.'],
+ [`<svg viewBox="0 0 100 100" class="mk">${V.A('#FFD84D','#4DFF88')}</svg>`,'Changer les couleurs hors palette.'],
+ [`<svg viewBox="0 0 100 100" class="mk">${V.A(C.violet+'55',C.rose+'55')}</svg>`,'Lilas sur fond clair ou logo pâle : pas assez lisible.']
+].map(([s,t])=>`<div><div class="t light dont">${s}<span class="x">✕</span></div><p class="note">${t}</p></div>`).join('');
+</script>
+</body>
+</html>

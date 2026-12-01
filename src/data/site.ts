@@ -92,3 +92,16 @@ export const footerColumns = [
     ],
   },
 ] as const;
+
+/**
+ * Paiement des packs emails automatiques (page /automatisations), via Whop.
+ * Valeur = ID du tarif Whop (« plan_… », visible dans Whop → Liens de paiement).
+ * Le paiement s'ouvre dans une fenêtre sur la page (Whop Elements) ; sans JS,
+ * le bouton mène à whop.com/checkout/<plan>/. Micro en franchise de TVA : Whop en « gérer les taxes toi-même », aucune TVA ajoutée.
+ * ID vide = le bouton « Commander » n'apparaît pas, seul « En parler 15 min » reste.
+ */
+export const paiements: Record<'essentiel' | 'croissance' | 'complet', string> = {
+  essentiel: 'plan_2D1MJiZ7IARaX',
+  croissance: 'plan_3sm32o1wpImg0',
+  complet: 'plan_uPWUbxNuhsDKm',
+};

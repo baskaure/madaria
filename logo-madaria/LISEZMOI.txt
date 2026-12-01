@@ -1,0 +1,7 @@
+Logo Madaria « Boucle » — variantes de couleurs
+Ouvrir apercu.html pour tout voir.
+
+Couleurs : nuit #0D0820, violet #7B3CFF, lilas #A98BFF, rose #FF6FD8 (point seulement), brume #F3EEFF.
+SVG = pour le web et l'impression. PNG = pour réseaux sociaux, documents, Canva.
+
+Régénérer : node scripts/logo-variantes.mjs

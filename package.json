@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
+    "prebuild": "node scripts/verifier-logos.mjs && node scripts/verifier-css.mjs && node scripts/verifier-paiement.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",

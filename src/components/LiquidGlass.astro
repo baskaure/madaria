@@ -1,0 +1,36 @@
+---
+/**
+ * Surface « Liquid Glass » façon Apple (portage Astro du composant React
+ * apple-tahoe-liquid-glass-button). Le moteur est dans src/lib/liquid-glass.ts.
+ *
+ * <LiquidGlass class="carte" material="regular" refraction={14}>…</LiquidGlass>
+ * <LiquidGlass as="a" href="#" class="bouton" interactive>Réserver</LiquidGlass>
+ *
+ * Le verre a besoin d'un border-radius (donné par la classe) et de quelque
+ * chose de coloré derrière lui. Réfraction sur Chrome/Brave/Edge, verre
+ * dépoli ailleurs.
+ */
+import type { HTMLTag, Polymorphic } from 'astro/types';
+import type { LiquidGlassOptions } from '../lib/liquid-glass';
+
+type Props<Tag extends HTMLTag = 'div'> = Polymorphic<{ as: Tag }> & LiquidGlassOptions;
+
+const {
+  as: Tag = 'div',
+  material, appearance, refraction, bezel, blur, saturation, brightness,
+  dispersion, fallbackBlur, mode, interactive, motion, tint,
+  ...rest
+} = Astro.props as Props;
+
+const options = Object.fromEntries(
+  Object.entries({ material, appearance, refraction, bezel, blur, saturation, brightness, dispersion, fallbackBlur, mode, interactive, motion, tint })
+    .filter(([, v]) => v !== undefined),
+);
+---
+
+<Tag data-liquid-glass={JSON.stringify(options)} {...rest}><slot /></Tag>
+
+<script>
+  import { initLiquidGlass } from '../lib/liquid-glass';
+  initLiquidGlass();
+</script>

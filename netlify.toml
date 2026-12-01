@@ -15,7 +15,9 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    # payment autorisé pour la fenêtre de paiement Whop (Apple Pay / Google Pay).
+    # payment=() bloquerait les portefeuilles, même dans l'iframe Whop.
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(self \"https://cdn.whop.com\" \"https://whop.com\" \"https://*.whop.com\")"
     # HTTPS imposé un an. Sans `preload` : l'inscription sur la liste des
     # navigateurs est irréversible, elle se décide à part.
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
@@ -43,3 +45,117 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Apple Pay dans le paiement Whop intégré : Apple vérifie le domaine avec ce
+# fichier. Servi tel quel depuis whop.com (proxy 200, pas de redirection).
+# Doc : docs.whop.com/payments/apple-pay
+[[redirects]]
+  from = "/.well-known/apple-developer-merchantid-domain-association"
+  to = "https://whop.com/.well-known/apple-platform-integrator/apple-developer-merchantid-domain-association"
+  status = 200
+  force = true
+
+# Depuis le 1er déc. 2026, l'accueil = l'offre emails automatiques.
+# L'ancien site (création de sites, Lyon) est archivé dans archive/ancien-site/ :
+# ses adresses renvoient vers l'accueil (301) au lieu d'une erreur 404.
+[[redirects]]
+  from = "/automatisations/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/a-propos/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/creation-site-internet/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pub/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/realisations/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/site-internet/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/og/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pubs/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/a-propos"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/automatisations"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/creation-site-internet"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/realisations"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/site-internet"
+  to = "/"
+  status = 301
+  force = true

@@ -90,7 +90,8 @@ header.sh{position:fixed;top:18px;left:0;right:0;z-index:100;display:flex;justif
 header.sh.scrolled .sh-nav{background:linear-gradient(165deg,rgba(20,19,30,.44),rgba(8,8,13,.56));border-color:rgba(255,255,255,.24);
   box-shadow:0 1px 0 rgba(255,255,255,.32) inset,0 -1px 0 rgba(255,255,255,.09) inset,0 24px 54px -20px rgba(4,2,14,.85)}
 .sh-brand{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:600;letter-spacing:.16em;font-size:13px}
-.sh-brand svg{width:21px;height:auto;flex:none}
+.sh-brand svg{width:104px;height:auto;flex:none;display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .sh-links{display:flex;gap:2px;font-size:13.5px}
 .sh-links a{padding:8px 14px;border-radius:100px;color:rgba(255,255,255,.74);transition:.28s}
 .sh-links a:hover{color:#fff;background:rgba(255,255,255,.1)}
@@ -543,7 +544,7 @@ video.defile.joue{opacity:1}
   .sh-nav{gap:6px;padding:7px 7px 7px 12px}
   .mmenu{padding-left:18px;padding-right:18px}
   .sh-brand{font-size:12.5px;letter-spacing:.12em;gap:7px}
-  .sh-brand svg{width:19px}
+  .sh-brand svg{width:94px}
   .sh-actions .sh-btn{font-size:11px;padding:10px 11px}
 }
 @media(max-height:760px){
@@ -665,3 +666,4 @@ video.defile.joue{opacity:1}
 .pied-pub a:hover{color:#fff}
 .maquette-metier{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 40px 100px -40px rgba(0,0,0,.9),0 0 120px -40px rgba(139,124,246,.35)}
 .maquette-metier img{display:block;width:100%;height:auto}
+

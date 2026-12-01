@@ -43,7 +43,7 @@ const jsonLd = {
       '@id': 'https://madaria.fr/#organisation',
       name: site.name,
       url: 'https://madaria.fr/',
-      logo: 'https://madaria.fr/assets/07_logo_fond_sombre.svg',
+      logo: 'https://madaria.fr/icon-512.png',
       image: new URL('/og.png', Astro.site).href,
       description:
         "Agence digitale à Lyon : création de sites internet sur-mesure (vitrine en 7 jours après validation du devis), automatisations et outils métier, partout en France.",
@@ -185,7 +185,7 @@ const jsonLd = {
   <body id="top">
     <div id="nav-sentinel" aria-hidden="true"></div>
     {sansMenu ? (
-      <header class="sh-pub"><div class="wrap"><span class="sh-brand"><Logo />MADARIA</span><a href={`tel:${contact.telLien}`}>{contact.tel}</a></div></header>
+      <header class="sh-pub"><div class="wrap"><span class="sh-brand"><Logo /><span class="sr-only">madaria</span></span><a href={`tel:${contact.telLien}`}>{contact.tel}</a></div></header>
     ) : <Header />}
     <main id="contenu">
       <slot />

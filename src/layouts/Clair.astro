@@ -1,0 +1,110 @@
+---
+/**
+ * Cadre commun du site (thème clair, depuis le 1er déc. 2026) : <head> SEO,
+ * bandeau, navigation, pied de page. Utilisé par l'accueil, les pages légales,
+ * la 404 et la page merci. L'ancien site (thème sombre) est dans archive/ancien-site/.
+ */
+import Logo from '../components/Logo.astro';
+import { contact, presentation, umami } from '../data/site';
+import '../styles/clair.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** true = page hors index Google (404, merci) */
+  noindex?: boolean;
+  /** true sur l'accueil : liens de navigation en ancres locales, bandeau « places limitées » */
+  accueil?: boolean;
+  /** données structurées JSON-LD (un objet par bloc) */
+  jsonld?: object[];
+  /** chemin de l'image de partage (1200×630) */
+  image?: string;
+}
+
+const { title, description, noindex = false, accueil = false, jsonld = [], image = '/og.png' } = Astro.props;
+const reserver = presentation.lien || `mailto:${contact.email}`;
+const canon = new URL(Astro.url.pathname, Astro.site).href;
+const imageAbs = new URL(image, Astro.site).href;
+const ancre = (id: string) => (accueil ? `#${id}` : `/#${id}`);
+---
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <meta name="theme-color" content="#F6F6F4" />
+  {!noindex && <link rel="canonical" href={canon} />}
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/fonts/inter-5.3-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Madaria" />
+  <meta property="og:url" content={canon} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={imageAbs} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {jsonld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  {umami.id && <script is:inline defer src={umami.script} data-website-id={umami.id} data-domains="madaria.fr"></script>}
+</head>
+<body>
+  <a class="evitement" href="#top">Aller au contenu</a>
+  {accueil && (
+    <div class="annonce">
+      <span class="point"></span>
+      <span class="mono">Nouveau</span>
+      <span>Tes emails automatiques en ligne <b>7 jours après réception de tes accès.</b></span>
+      <a href={reserver} target="_blank" rel="noopener">Réserver 15 min →</a>
+    </div>
+  )}
+
+  <header class="nav">
+    <a href={accueil ? '#top' : '/'} class="logo" aria-label={accueil ? 'Madaria, retour en haut' : "Madaria, retour à l'accueil"}>
+      <Logo fond="clair" anime={accueil} />
+    </a>
+    <nav aria-label="Sections">
+      <a href={ancre('avant-apres')}>Le problème</a>
+      <a href={ancre('methode')}>Méthode</a>
+      <a href={ancre('prix')}>Prix</a>
+      <a href={ancre('faq')}>FAQ</a>
+    </nav>
+    <a class="btn btn-noir petit" href={reserver} target="_blank" rel="noopener">Réserver 15 min<span class="rond" aria-hidden="true">→</span></a>
+  </header>
+
+  <main id="top">
+    <slot />
+  </main>
+
+  <footer class="pied">
+    <slot name="sources" />
+    <div class="pied-ligne">
+      <img src="/assets/logo-boucle/madaria-logo.svg" alt="madaria" width="104" height="16" loading="lazy" />
+      <nav aria-label="Informations légales">
+        <a href="/mentions-legales/">Mentions légales</a>
+        <a href="/cgv/">CGV</a>
+        <a href="/confidentialite/">Confidentialité</a>
+        <a href={`mailto:${contact.email}`}>Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <slot name="fin" />
+
+  <script is:inline>
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

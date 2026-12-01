@@ -70,9 +70,7 @@ const lesPolices = () =>
     { name: 'Sora', data: police('sora', 600), weight: 600, style: 'normal' },
   ]);
 
-const LOGO = `data:image/svg+xml;base64,${Buffer.from(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 174"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#4F80F0"/></linearGradient></defs><rect x="25" y="0" width="230" height="34" rx="17" fill="#fff"/><rect x="0" y="70" width="190" height="34" rx="17" fill="#fff"/><rect x="20" y="140" width="92" height="34" rx="17" fill="#fff"/><rect x="132" y="140" width="98" height="34" rx="17" fill="url(#g)"/></svg>',
-).toString('base64')}`;
+const LOGO = `data:image/svg+xml;base64,${fs.readFileSync(path.resolve('public/assets/logo-boucle/madaria-logo-fond-sombre.svg')).toString('base64')}`;
 
 /** Satori n'accepte pas le WebP : la capture est convertie en PNG au passage. */
 async function captureEnPng(id: string) {
@@ -129,8 +127,7 @@ export async function rendre(c: Carte): Promise<Buffer> {
       backgroundImage: 'radial-gradient(circle at 18% 0%, rgba(139,124,246,.30), rgba(5,4,7,0) 55%)',
     },
     h('div', { display: 'flex', alignItems: 'center' },
-      { type: 'img', props: { src: LOGO, width: 34, height: 23, style: { marginRight: 14 } } },
-      h('div', { display: 'flex', fontFamily: 'Sora', fontWeight: 600, fontSize: 22, letterSpacing: 4 }, 'MADARIA'),
+      { type: 'img', props: { src: LOGO, width: 170, height: 27 } },
     ),
     visuel,
     texte,

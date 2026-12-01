@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import Mur from './Mur.astro';
+import { offres, achatEntree } from '../data/offres';
+import { contact, presentation } from '../data/site';
+
+const entree = offres[0];
+---
+
+<section class="hero">
+  <Mur />
+  <div class="wrap">
+    <div class="htxt">
+      <div class="pill"><b>{entree.prix}&nbsp;€&nbsp;HT/mois</b>Rien à payer au départ, ou {achatEntree.replace(/ /g, '\u00a0')} en une fois</div>
+      <h1>Votre site internet en ligne en 7&nbsp;jours. <span class="acc">Pas dans trois mois.</span></h1>
+      <p class="lead">
+        Un <strong>site internet</strong> qui vous fait trouver sur Google et sonner votre téléphone.
+        Textes écrits pour vous, un seul interlocuteur du premier appel à la mise en ligne.
+      </p>
+      <div class="hcta">
+        {presentation.lien ? (
+          <a class="btn btn-p" href={presentation.lien} target="_blank" rel="noopener" data-presentation>Réserver mon appel de 15&nbsp;min<Icon name="arrow" class="i" /></a>
+        ) : (
+          <a class="btn btn-p" href="#contact">Recevoir mon devis en 24&nbsp;h<Icon name="arrow" class="i" /></a>
+        )}
+        <a class="btn btn-g" href={`tel:${contact.telLien}`}><Icon name="phone" class="i" />{contact.tel}</a>
+      </div>
+      <div class="preuves">
+        <span><Icon name="check" class="i" />Maquette validée avant le code</span>
+        <span><Icon name="check" class="i" />Nom de domaine à votre nom</span>
+        <span><Icon name="check" class="i" />Basé à Lyon, partout en France</span>
+      </div>
+    </div>
+  </div>
+</section>

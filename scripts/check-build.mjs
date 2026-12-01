@@ -13,7 +13,7 @@ for (const [file, html] of pages) {
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size,`${file}: IDs uniques`);
   assert.match(html,/<html lang="fr"/,file);
-  assert.match(html,/<link rel="canonical" href="https:\/\/madaria.fr\//,file);
+  if (!html.includes('name="robots" content="noindex')) assert.match(html,/<link rel="canonical" href="https:\/\/madaria.fr\//,file);
   assert.ok(!html.includes('dateModified'),`${file}: pas de date artificielle`);
   for (const m of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
   // image de partage : présente dans dist
@@ -32,37 +32,25 @@ for (const [file, html] of pages) {
   }
 }
 const home = pages.get(path.join(root,'index.html'));
-// Mur du haut de page (Mur.astro) : vignettes WebP optimisées, aucune vidéo
-const mur = home.match(/<div class="mur"[\s\S]*?<\/script>/)?.[0];
-assert.ok(mur,'Mur de réalisations présent');
-assert.ok(!/<video\b/.test(mur),'Aucune vidéo dans le mur');
-const tuiles = [...mur.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);
-assert.ok(tuiles.length >= 20,'Tuiles du mur présentes');
-for (const tag of tuiles) {
-  assert.equal(attr(tag,'loading'),'lazy','Tuile du mur en lazy');
-  for (const src of (attr(tag,'srcset') || '').split(',').map(s => s.trim().split(' ')[0]).filter(Boolean))
-    assert.ok(src.endsWith('.webp') && fs.existsSync(path.join(root,src)),`Tuile disponible ${src}`);
-}
-assert.ok(![...home.matchAll(/<link\b[^>]*>/g)].some(([tag]) => attr(tag,'rel') === 'preload' && attr(tag,'as') === 'image'),'Aucune image préchargée');
-// formulaire de devis : champs requis, formules cochables depuis les offres
-assert.match(home,/name="contact"[^>]*data-netlify="true"|data-netlify="true"[^>]*name="contact"/,'Formulaire Netlify');
-assert.match(home,/<input[^>]*name="nom"[^>]*required/,'Nom requis');
-assert.match(home,/<input[^>]*name="coordonnees"[^>]*required/,'Coordonnées requises');
-assert.match(home,/data-offre="vitrine"/);
-assert.match(home,/name="offre" value="vitrine"/);
-assert.ok(!home.includes('novalidate'),'Validation native active');
-for (const file of ['merci/index.html','404.html']) assert.match(pages.get(path.join(root,file)),/content="noindex, follow"/);
+// Accueil = offre emails automatiques (depuis le 1er déc. 2026 ; ancien test dans archive/ancien-site/scripts/)
+for (const plan of ['plan_2D1MJiZ7IARaX','plan_3sm32o1wpImg0','plan_uPWUbxNuhsDKm'])
+  assert.ok(home.includes(`data-plan="${plan}"`),`Bouton Commander relié au tarif Whop ${plan}`);
+assert.ok(home.includes('id="paiement"'),'Fenêtre de paiement présente');
+assert.ok(home.includes('art. 293 B du CGI'),'Mention franchise de TVA');
+assert.ok(!/\bHT\b/.test(home.replace(/<[^>]+>/g,' ')),'Aucun prix « HT » (franchise de TVA)');
+assert.ok(!home.includes('name="robots"'),'Accueil indexable');
+const types = [...home.matchAll(/"@type":"(\w+)"/g)].map(m=>m[1]);
+for (const t of ['Organization','WebSite','Service','FAQPage']) assert.ok(types.includes(t),`JSON-LD ${t}`);
+for (const lien of ['/mentions-legales/','/cgv/','/confidentialite/']) for (const [f,h] of pages) assert.ok(h.includes(`href="${lien}"`),`${f}: lien ${lien} dans le pied`);
+assert.ok(!home.includes('/realisations/') && !home.includes('/automatisations'),'Aucun lien vers l\'ancien site');
+for (const file of ['merci/index.html','404.html']) assert.match(pages.get(path.join(root,file)),/name="robots" content="noindex/);
 const sitemap = fs.readFileSync(path.join(root,'sitemap-0.xml'),'utf8');
 assert.ok(!sitemap.includes('/merci/'),'Merci exclue du sitemap');
 assert.ok(!sitemap.includes('/404'),'404 exclue du sitemap');
-for (const [route,field,value] of [
- ['site-internet/barbier','secteur','Barbiers'],
- ['services/creation-site-internet','secteur','Création ou refonte de site'],
- ['realisations/kami','projet','Kami'],
-]) {
- const html=pages.get(path.join(root,route,'index.html'));
- assert.ok(html.includes(`name="${field}" value="${value}"`),`${route}: contexte prérempli`);
- assert.ok(sitemap.includes(`https://madaria.fr/${route}/`),`${route}: sitemap`);
-}
-assert.ok(!fs.existsSync(path.join(root,'assets/chrome-capture-2026-09-06.gif')),'GIF archivé hors publication');
-console.log(`${files.length} pages vérifiées, ${links} liens et médias internes valides. SEO, formulaires, sitemap et mur du haut de page : OK.`);
+assert.ok(sitemap.includes('<loc>https://madaria.fr/</loc>'),'Accueil dans le sitemap');
+assert.ok(fs.existsSync(path.join(root,'og.png')) && fs.existsSync(path.join(root,'llms.txt')),'og.png et llms.txt présents');
+// promesses sans fondement repérées à la relecture du 1er déc. 2026 (pas de tarif pilote ni de suivi mensuel vendus)
+for (const [f,h] of pages) for (const interdit of [/tarif réduit/i,/places limitées/i,/suivi mensuel (reste|est) une option/i,/abonnement imposé/i])
+  assert.ok(!interdit.test(h),`${f}: promesse sans fondement ${interdit}`);
+assert.ok(!/Lyon|site internet/i.test(fs.readFileSync(path.join(root,'site.webmanifest'),'utf8')),'Manifest à jour');
+console.log(`✓ ${pages.size} pages, ${links} liens internes vérifiés`);

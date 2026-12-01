@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import { conditionsOffres } from '../data/offres';
+---
+
+<details class="conditions">
+  <summary>Délais, périmètre et frais récurrents<Icon name="plus" class="i" /></summary>
+  {conditionsOffres.map((texte) => <p>{texte}</p>)}
+</details>

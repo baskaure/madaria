@@ -1,19 +1,15 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { offres, ENGAGEMENT_MOIS, TAUX_HORAIRE, HEBERGEMENT_MOIS } from '../data/offres';
 import { contact } from '../data/site';
-
-const chiffrees = offres.filter(o => o.unite);
-const surMesure = offres.filter(o => !o.unite);
 ---
 
 <Legal
   title="Conditions générales de vente | Madaria"
-  description="Conditions générales de vente de Madaria pour les professionnels : abonnement ou achat en une fois, paiement, délais, propriété et responsabilité."
+  description="Conditions générales de vente de Madaria : packs d'emails automatiques Klaviyo pour boutiques Shopify, prix, paiement, délais, propriété et responsabilité."
   h1="Conditions générales de vente"
-  majDate="9 octobre 2026"
+  majDate="1er décembre 2026"
 >
-  <h2>Prestataire</h2>
+  <h2>1. Prestataire</h2>
   <p>
     Les présentes conditions s'appliquent aux prestations de <strong>Aurélien Branco</strong>,
     entrepreneur individuel exerçant sous le nom commercial <strong>Madaria</strong>.
@@ -21,151 +17,170 @@ const surMesure = offres.filter(o => !o.unite);
   <ul>
     <li>SIREN : 989 121 843</li>
     <li>SIRET (siège) : 989 121 843 00019</li>
-    <li>TVA intracommunautaire : FR32989121843</li>
     <li>Siège : 269 avenue Jean Jaurès, 69007 Lyon, France</li>
     <li>Contact : <a href={`mailto:${contact.email}`}>{contact.email}</a> ·{' '}
       <a href={`tel:${contact.telLien}`}>{contact.tel}</a></li>
   </ul>
 
-  <h2>Champ d'application</h2>
+  <h2>2. Objet et champ d'application</h2>
   <p>
-    Nos offres sont réservées aux professionnels. Elles ne s'adressent pas aux consommateurs.
-    Toute commande vaut acceptation des présentes conditions. Le devis signé prime sur elles en
-    cas de différence.
+    Madaria installe des emails automatiques dans le compte Klaviyo de boutiques Shopify, sous
+    forme de packs à prix fixe.
+  </p>
+  <p>
+    Nos offres sont réservées aux <strong>professionnels</strong> (e-commerçants) qui commandent
+    pour les besoins de leur activité. Elles ne s'adressent pas aux consommateurs.
+  </p>
+  <p>
+    Toute commande vaut acceptation des présentes conditions. Elles s'appliquent à toute commande
+    passée à partir du 1er décembre 2026.
   </p>
 
-  <h2>Offres et prix</h2>
-  <p>Tous les prix sont indiqués hors taxes (HT). La TVA s'ajoute au taux en vigueur.</p>
+  <h2>3. Prestations</h2>
+  <p>Trois packs sont proposés. Chacun est construit dans votre compte Klaviyo, relié à votre boutique Shopify.</p>
+  <h3>Pack Essentiel</h3>
+  <p>
+    Les séquences d'emails automatiques de base qui manquent à la plupart des boutiques. Écriture
+    des emails, paramétrage dans Klaviyo, tests et mise en ligne.
+  </p>
+  <h3>Pack Croissance</h3>
+  <p>
+    Tout le pack Essentiel, plus des séquences supplémentaires pour faire revenir vos clients.
+  </p>
+  <h3>Pack Complet</h3>
+  <p>Tout le pack Croissance, puis un suivi de <strong>3 mois</strong> comprenant :</p>
   <ul>
-    {chiffrees.map(o => (
-      <li>
-        <strong>{o.nom}</strong> : {o.prix} {o.unite} en abonnement
-        {o.achat && <>, ou {o.achat} € HT en achat en une fois</>}.
-      </li>
-    ))}
-    {surMesure.map(o => (
-      <li><strong>{o.nom}</strong> : sur devis.</li>
-    ))}
-  </ul>
-  <p>Le contenu de chaque formule est décrit sur le site et précisé dans le devis.</p>
-
-  <h2>Abonnement mensuel</h2>
-  <p>
-    L'abonnement comprend la création du site, son hébergement, ses mises à jour et les
-    modifications mensuelles prévues par la formule.
-  </p>
-  <p>
-    L'abonnement comporte un engagement de <strong>{ENGAGEMENT_MOIS} mois</strong>. Il est réglé
-    par prélèvement mensuel.
-  </p>
-  <p>
-    Le premier prélèvement a lieu à la mise en ligne du site. La période d'engagement court à
-    partir de cette date.
-  </p>
-  <p>
-    Au terme des {ENGAGEMENT_MOIS} mois, l'abonnement se poursuit de mois en mois. Il est
-    résiliable à tout moment, par e-mail, sans pénalité. La résiliation prend effet à la fin du mois en cours, qui reste dû.
-  </p>
-
-  <h2>Achat en une fois</h2>
-  <p>
-    Le prix d'achat de chaque formule est affiché sur le site. La première année d'hébergement est
-    comprise. Ensuite, l'hébergement est facturé <strong>{HEBERGEMENT_MOIS} € HT par mois</strong>.
-  </p>
-  <p>
-    Les modifications et évolutions demandées après la livraison sont facturées
-    <strong>{TAUX_HORAIRE} € HT de l'heure</strong>. Une panne due à notre travail est corrigée
-    gratuitement.
-  </p>
-  <p>
-    Un acompte de 30 % est dû à la signature du devis. Le solde est dû à la livraison du site,
-    avant sa mise en ligne.
-  </p>
-
-  <h2>Sur-mesure</h2>
-  <p>
-    Les projets sur-mesure font l'objet d'un devis. Le devis fixe le contenu, le prix, le planning
-    et les modalités de paiement.
-  </p>
-
-  <h2>Déroulement et délais</h2>
-  <p>
-    Une maquette est incluse. Elle est validée par le client avant le développement.
-  </p>
-  <p>
-    Un site Vitrine est livré en <strong>7 jours</strong> après accord sur le devis et réception
-    des contenus et accès nécessaires. Ce délai suppose des validations dans le calendrier convenu.
-    Pour les autres projets, le planning est fixé au devis.
-  </p>
-  <p>
-    Le client fournit à temps les contenus, accès et validations demandés. Un retard de sa part
-    décale d'autant la livraison.
-  </p>
-
-  <h2>Nom de domaine et fin de l'abonnement</h2>
-  <p>
-    Le nom de domaine est enregistré au nom du client. Il lui reste en toutes circonstances.
-  </p>
-  <p>
-    À l'arrêt de l'abonnement, le site est dépublié. Le client peut aussi demander la cession des
-    fichiers du site, au prix indiqué au devis.
-  </p>
-
-  <h2>Modalités de paiement</h2>
-  <!-- À CONFIRMER : factures payables à réception et règlement par virement hors abonnement. -->
-  <p>
-    Les factures sont payables à réception, sans escompte pour paiement anticipé. L'abonnement est
-    réglé par prélèvement mensuel. Les autres sommes sont réglées par virement.
-  </p>
-
-  <h2>Retard de paiement</h2>
-  <p>
-    Tout retard de paiement entraîne de plein droit, sans rappel préalable :
-  </p>
-  <ul>
-    <li>des pénalités de retard au taux de la Banque centrale européenne majoré de 10 points, sans
-      pouvoir être inférieures à 3 fois le taux d'intérêt légal ;</li>
-    <li>une indemnité forfaitaire de <strong>40 €</strong> pour frais de recouvrement (articles
-      L.441-10 et D.441-5 du Code de commerce).</li>
+    <li>1 campagne email par mois ;</li>
+    <li>un bilan chiffré chaque mois ;</li>
+    <li>des ajustements selon les résultats ;</li>
+    <li>un contact direct par message.</li>
   </ul>
   <p>
-    Si les frais de recouvrement réels dépassent ce montant, une indemnité complémentaire peut
-    être demandée sur justificatif.
+    Le détail et le nombre de séquences de chaque pack sont présentés sur la page d'accueil du
+    site. Les textes des emails sont écrits par nos soins, pour votre marque.
   </p>
 
-  <h2>Propriété intellectuelle</h2>
+  <h2>4. Prix et paiement</h2>
+  <ul>
+    <li>Essentiel : <strong>390 €</strong></li>
+    <li>Croissance : <strong>690 €</strong></li>
+    <li>Complet : <strong>1 790 €</strong></li>
+  </ul>
   <p>
-    Les contenus fournis par le client (textes, photos, logo) restent sa propriété. Il garantit en
-    détenir les droits.
+    Ce sont des prix fixes, payés <strong>une seule fois</strong>. Il n'y a ni abonnement ni
+    engagement de durée.
   </p>
   <p>
-    En abonnement, le site (design, code, maquette) reste notre propriété. Le client en a l'usage
-    pendant toute la durée de l'abonnement. En achat en une fois, les droits d'utilisation et de
-    reproduction du site sont cédés au client pour son activité, après paiement complet du prix.
+    <strong>TVA non applicable, art. 293 B du CGI.</strong> Les prix sont nets : aucune TVA ne
+    s'ajoute.
+  </p>
+  <p>
+    Le paiement s'effectue en ligne par carte bancaire (et, selon disponibilité, Apple Pay ou
+    Google Pay), dans une fenêtre affichée sur madaria.fr. Il est traité par la plateforme
+    <strong>Whop</strong> (Whop, Inc.), prestataire de paiement. Nous ne conservons pas vos données
+    de carte.
+  </p>
+  <p>
+    Vous pouvez aussi passer commande après un appel de 15 minutes avec nous.
   </p>
 
-  <h2>Responsabilité</h2>
+  <h2>5. Commande</h2>
   <p>
-    Nous sommes tenus à une obligation de moyens. Nous ne garantissons pas un niveau de trafic, un
-    classement dans Google ou un chiffre d'affaires.
-  </p>
-  <p>
-    Nous ne sommes pas responsables des contenus fournis par le client, ni des interruptions
-    dues à un hébergeur, un registre de noms de domaine ou un service tiers. Notre responsabilité
-    est limitée aux dommages directs. Elle ne peut dépasser les sommes payées par le client au
-    titre des 12 derniers mois de la prestation concernée.
+    La commande est conclue lorsque le paiement est confirmé. Vous recevez alors une confirmation
+    par e-mail et nous vous demandons vos accès.
   </p>
 
-  <h2>Données personnelles</h2>
+  <h2>6. Exécution et délais</h2>
+  <p>La mise en ligne a lieu :</p>
+  <ul>
+    <li>sous <strong>7 jours</strong> pour les packs Essentiel et Croissance ;</li>
+    <li>sous <strong>10 jours</strong> pour le pack Complet.</li>
+  </ul>
+  <p>
+    Ces délais courent <strong>après réception de vos accès</strong> Klaviyo et Shopify. Sans
+    accès, le délai ne démarre pas.
+  </p>
+  <p>
+    Vous validez chaque email avant sa mise en ligne. Rien n'est publié sans votre accord. Le
+    délai suppose que vos validations arrivent dans un délai raisonnable ; un retard de votre part
+    décale d'autant la mise en ligne.
+  </p>
+  <p>
+    Pour le pack Complet, les 3 mois de campagnes commencent après la mise en ligne des séquences.
+  </p>
+
+  <h2>7. Obligations du client</h2>
+  <p>Pour que nous puissions travailler, vous vous engagez à :</p>
+  <ul>
+    <li>nous donner les accès nécessaires à Klaviyo et à Shopify ;</li>
+    <li>nous fournir les contenus utiles (logo, charte, informations sur vos produits) ;</li>
+    <li>valider ou commenter les emails dans un délai raisonnable ;</li>
+    <li>détenir les droits sur les contenus que vous nous remettez ;</li>
+    <li>disposer d'un compte Klaviyo à jour. Les frais d'abonnement à Klaviyo et à Shopify restent à votre charge.</li>
+  </ul>
+
+  <h2>8. Propriété et accès</h2>
+  <p>
+    Tout est construit dans <strong>votre propre compte Klaviyo</strong>. Vous en restez
+    propriétaire. Si nous arrêtons de travailler ensemble, les séquences restent en place et
+    continuent de tourner.
+  </p>
+  <p>
+    Les emails livrés vous sont cédés pour votre usage, après paiement complet du prix. Les
+    contenus que vous nous fournissez restent les vôtres.
+  </p>
+  <p>
+    À la fin de la mission, nous retirons nos accès à vos comptes. Vous pouvez aussi nous demander
+    de le faire à tout moment.
+  </p>
+
+  <h2>9. Responsabilité</h2>
+  <p>
+    Nous sommes tenus à une <strong>obligation de moyens</strong>. Nous ne garantissons aucun
+    résultat chiffré : ni chiffre d'affaires, ni taux d'ouverture, ni taux de clic, ni taux de
+    conversion.
+  </p>
+  <p>
+    Notre travail dépend d'outils que nous ne maîtrisons pas, notamment Klaviyo et Shopify. Nous
+    ne sommes pas responsables de leurs pannes, de leurs changements de fonctionnement ou de
+    tarif, ni de la délivrabilité des emails côté messageries.
+  </p>
+  <p>
+    Nous ne sommes pas responsables des contenus fournis par le client. Notre responsabilité est
+    limitée aux dommages directs. Elle ne peut dépasser le prix payé pour la prestation
+    concernée.
+  </p>
+
+  <h2>10. Droit de rétractation</h2>
+  <p>
+    Vous commandez en tant que professionnel. Le droit de rétractation prévu par le Code de la
+    consommation ne s'applique donc pas à votre commande.
+  </p>
+
+  <h2>11. Annulation avant démarrage</h2>
+  <p>
+    Vous pouvez annuler votre commande par e-mail à <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    tant que nous n'avons pas reçu vos accès et que le travail n'a pas commencé. Les sommes déjà
+    versées pour une prestation non commencée vous sont alors remboursées.
+  </p>
+  <p>Une fois le travail commencé, la prestation est due.</p>
+
+  <h2>12. Réclamations</h2>
+  <p>
+    Pour toute réclamation, écrivez-nous à <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    en décrivant le problème. Nous vous répondons dans les meilleurs délais.
+  </p>
+
+  <h2>13. Données personnelles</h2>
   <p>
     Le traitement des données personnelles est décrit dans notre{' '}
     <a href="/confidentialite/">politique de confidentialité</a>.
   </p>
 
-  <h2>Droit applicable et litiges</h2>
+  <h2>14. Droit applicable et litiges</h2>
   <p>
     Les présentes conditions sont soumises au droit français. En cas de litige, les parties
-    cherchent d'abord une solution amiable. À défaut, le tribunal de commerce de Lyon est seul
-    compétent.
+    cherchent d'abord une solution amiable. À défaut, le litige est porté devant
+    les tribunaux français compétents.
   </p>
 </Legal>

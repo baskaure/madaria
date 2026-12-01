@@ -40,8 +40,8 @@ function remarkJetons() {
 
 export default defineConfig({
   site: 'https://madaria.fr',
-  // /pub/ : pages d'arrivée des publicités, en noindex, hors sitemap
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/merci/') && !page.includes('/pub/') })],
+  // merci : page de fin de parcours, en noindex, hors sitemap
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/merci/') })],
   build: { inlineStylesheets: 'auto' },
   markdown: { remarkPlugins: [remarkJetons] },
 });
