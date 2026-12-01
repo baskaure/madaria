@@ -114,5 +114,5 @@ export const paiements: Record<'essentiel' | 'croissance' | 'complet', string> =
  * Le serveur de paiement : netlify/functions/paiement.mts ; confirmation sur /merci/.
  */
 export const stripe = {
-  cle: 'pk_test_51LZHiEBAcftivNNI2F5luyAO0qF66srqAjXpKNwFfayyCMMb3Cgx1SysveBfj7KPpCQpov7G7i516Vn2sWh16H8O00TVu13anK',
+  cle: 'pk_live_51LZHiEBAcftivNNIH7ISOJ1W7o4tA3i1nFQGzxMZQsPfYm00k9Z0y1xYnQBDAPnXwNMqpRFP5BoSvrBGKfQwrD2k00bngsgkuQ',
 };
